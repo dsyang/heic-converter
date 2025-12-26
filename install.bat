@@ -50,24 +50,6 @@ if %errorLevel% neq 0 (
 uv --version
 echo.
 
-REM Install required Python packages using uv
-echo Installing required Python packages with uv...
-cd /d "%INSTALL_DIR%"
-uv sync
-
-if %errorLevel% neq 0 (
-    echo.
-    echo ERROR: Failed to install dependencies with uv.
-    echo Please check your internet connection and try again.
-    echo.
-    pause
-    exit /b 1
-)
-
-echo.
-echo Python packages installed successfully.
-echo.
-
 REM Create registry entries for context menu
 echo Adding context menu entry to Windows Explorer...
 
@@ -93,7 +75,7 @@ echo [HKEY_CLASSES_ROOT\.heic\shell\ConvertToJPG\command]
 ) > "%REG_FILE%"
 
 REM Add the command with properly escaped path using uv run
-echo @="cmd /c \"cd /d \"%INSTALL_DIR%\" && uv run pythonw \"%SCRIPT_PATH%\" \"%%1\"\"" >> "%REG_FILE%"
+echo @="cmd /c \"uv run pythonw \"%SCRIPT_PATH%\" \"%%1\"\"" >> "%REG_FILE%"
 
 REM Import the registry file
 regedit /s "%REG_FILE%"

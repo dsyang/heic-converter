@@ -30,11 +30,9 @@ A lightweight, memory-efficient Windows utility to convert HEIC photos to JPG fo
 
 The installer will:
 - Automatically install [uv](https://docs.astral.sh/uv/) (a fast Python package manager) if not present
-- Manage Python installation and dependencies automatically
-- Install required packages (pillow, pillow-heif) in an isolated environment
 - Add "Convert to JPG" to the Windows Explorer context menu for .heic files
 
-> **Note**: This project now uses uv for dependency management, which provides faster installs and better reproducibility. Python will be automatically managed - no manual installation needed!
+> **Note**: This project uses uv with inline dependencies. Dependencies are automatically installed when you first run the script - no manual installation needed!
 
 ## Usage
 
@@ -105,8 +103,8 @@ Typical memory usage: 50-200 MB depending on image size (significantly better th
 - Or run: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
 ### "Missing Dependencies" error
-- Run: `uv sync` in the project directory
-- Or run `install.bat` again as administrator
+- Dependencies are automatically installed by uv when you run the script
+- Try running the script again - uv will download dependencies on first run
 
 ### Context menu not appearing
 - Make sure you ran `install.bat` as administrator
@@ -128,7 +126,7 @@ Typical memory usage: 50-200 MB depending on image size (significantly better th
 2. Select "Run as administrator"
 3. Follow the prompts
 
-This will remove the context menu entry. The uv-managed virtual environment and packages will remain in the project directory but can be removed by deleting the `.venv` folder if desired.
+This will remove the context menu entry. Dependencies are managed by uv's cache and will be automatically reused across runs.
 
 ## Technical Details
 

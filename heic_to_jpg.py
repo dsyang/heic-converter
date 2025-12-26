@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#     "pillow>=10.0.0",
+#     "pillow-heif>=0.13.0",
+# ]
+# ///
 """
 HEIC to JPG Converter
 A simple, memory-efficient utility to convert HEIC images to JPG format.
