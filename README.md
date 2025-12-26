@@ -14,27 +14,27 @@ A lightweight, memory-efficient Windows utility to convert HEIC photos to JPG fo
 ## Requirements
 
 - Windows 10 or later
-- Python 3.8 or later
+- Python 3.8 or later (automatically managed by uv)
 - Administrator privileges (for installation only)
 
 ## Installation
 
-1. **Install Python** (if not already installed):
-   - Download from [python.org](https://www.python.org/downloads/)
-   - **Important**: Check "Add Python to PATH" during installation
-
-2. **Download this project**:
+1. **Download this project**:
    - Clone or download the repository
    - Extract to a permanent location (don't delete after installation)
 
-3. **Run the installer**:
+2. **Run the installer**:
    - Right-click `install.bat`
    - Select "Run as administrator"
    - Follow the prompts
 
 The installer will:
-- Install required Python packages (pillow, pillow-heif)
+- Automatically install [uv](https://docs.astral.sh/uv/) (a fast Python package manager) if not present
+- Manage Python installation and dependencies automatically
+- Install required packages (pillow, pillow-heif) in an isolated environment
 - Add "Convert to JPG" to the Windows Explorer context menu for .heic files
+
+> **Note**: This project now uses uv for dependency management, which provides faster installs and better reproducibility. Python will be automatically managed - no manual installation needed!
 
 ## Usage
 
@@ -52,16 +52,16 @@ You can also run the converter from the command line for more control:
 
 ```bash
 # Basic conversion
-python heic_to_jpg.py photo.heic
+uv run python heic_to_jpg.py photo.heic
 
 # Custom quality (1-100, default is 90)
-python heic_to_jpg.py photo.heic --quality 95
+uv run python heic_to_jpg.py photo.heic --quality 95
 
 # Delete original after conversion
-python heic_to_jpg.py photo.heic --delete-original
+uv run python heic_to_jpg.py photo.heic --delete-original
 
 # Combine options
-python heic_to_jpg.py photo.heic --quality 85 --delete-original
+uv run python heic_to_jpg.py photo.heic --quality 85 --delete-original
 ```
 
 ## Configuration
@@ -99,12 +99,13 @@ Typical memory usage: 50-200 MB depending on image size (significantly better th
 
 ## Troubleshooting
 
-### "Python is not installed or not in PATH"
-- Reinstall Python and check "Add Python to PATH"
-- Or add Python manually to your PATH environment variable
+### "uv is not installed" or installation fails
+- The installer will attempt to install uv automatically
+- If automatic installation fails, manually install uv from [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/)
+- Or run: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
 ### "Missing Dependencies" error
-- Run: `pip install -r requirements.txt`
+- Run: `uv sync` in the project directory
 - Or run `install.bat` again as administrator
 
 ### Context menu not appearing
@@ -127,13 +128,19 @@ Typical memory usage: 50-200 MB depending on image size (significantly better th
 2. Select "Run as administrator"
 3. Follow the prompts
 
-This will remove the context menu entry. Python packages will remain installed but can be removed manually if desired:
-
-```bash
-pip uninstall pillow pillow-heif
-```
+This will remove the context menu entry. The uv-managed virtual environment and packages will remain in the project directory but can be removed by deleting the `.venv` folder if desired.
 
 ## Technical Details
+
+### Why uv?
+
+This project uses [uv](https://docs.astral.sh/uv/), a fast Python package manager and resolver written in Rust by Astral. Benefits include:
+
+- **Fast**: 10-100x faster than pip for package installation
+- **Reliable**: Reproducible installs with automatic dependency resolution
+- **Isolated**: Creates project-specific virtual environments automatically
+- **Zero-config**: Automatically manages Python versions and dependencies
+- **Drop-in replacement**: Compatible with existing Python projects
 
 ### Why HEIC?
 

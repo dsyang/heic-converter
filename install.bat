@@ -24,29 +24,40 @@ set "INSTALL_DIR=%INSTALL_DIR:~0,-1%"
 echo Installing to: %INSTALL_DIR%
 echo.
 
-REM Check if Python is installed
-echo Checking for Python installation...
-python --version >nul 2>&1
+REM Check if uv is installed
+echo Checking for uv installation...
+uv --version >nul 2>&1
 if %errorLevel% neq 0 (
-    echo ERROR: Python is not installed or not in PATH.
-    echo Please install Python from https://www.python.org/
-    echo Make sure to check "Add Python to PATH" during installation.
+    echo uv is not installed. Installing uv...
     echo.
-    pause
-    exit /b 1
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+    if %errorLevel% neq 0 (
+        echo ERROR: Failed to install uv.
+        echo Please install uv manually from https://docs.astral.sh/uv/
+        echo.
+        pause
+        exit /b 1
+    )
+
+    REM Refresh PATH
+    call refreshenv >nul 2>&1
+
+    echo uv installed successfully.
+    echo.
 )
 
-python --version
+uv --version
 echo.
 
-REM Install required Python packages
-echo Installing required Python packages...
-python -m pip install --upgrade pip
-python -m pip install -r "%INSTALL_DIR%\requirements.txt"
+REM Install required Python packages using uv
+echo Installing required Python packages with uv...
+cd /d "%INSTALL_DIR%"
+uv sync
 
 if %errorLevel% neq 0 (
     echo.
-    echo ERROR: Failed to install Python dependencies.
+    echo ERROR: Failed to install dependencies with uv.
     echo Please check your internet connection and try again.
     echo.
     pause
@@ -62,7 +73,6 @@ echo Adding context menu entry to Windows Explorer...
 
 REM Escape backslashes for registry
 set "SCRIPT_PATH=%INSTALL_DIR%\heic_to_jpg.py"
-set "PYTHON_PATH=python"
 
 REM Create temporary registry file
 set "REG_FILE=%TEMP%\heic_converter_install.reg"
@@ -82,8 +92,8 @@ echo.
 echo [HKEY_CLASSES_ROOT\.heic\shell\ConvertToJPG\command]
 ) > "%REG_FILE%"
 
-REM Add the command with properly escaped path
-echo @="\"pythonw\" \"%SCRIPT_PATH%\" \"%%1\"" >> "%REG_FILE%"
+REM Add the command with properly escaped path using uv run
+echo @="cmd /c \"cd /d \"%INSTALL_DIR%\" && uv run pythonw \"%SCRIPT_PATH%\" \"%%1\"\"" >> "%REG_FILE%"
 
 REM Import the registry file
 regedit /s "%REG_FILE%"
