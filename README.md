@@ -120,6 +120,34 @@ Typical memory usage: 50-200 MB depending on image size (significantly better th
 - Make sure to right-click `install.bat` and select "Run as administrator"
 - Disable antivirus temporarily if it's blocking registry changes
 
+## Testing
+
+The project includes a comprehensive test suite in `test.bat` that:
+- Tests all HEIC files in the `test_images/` directory
+- Verifies conversion succeeds for each file
+- Compares dimensions between source HEIC and output JPG
+- Reports detailed pass/fail results
+
+### Running Tests
+
+```batch
+# Run tests (cleans up JPG outputs)
+test.bat
+
+# Run tests and keep the JPG outputs
+test.bat --keep
+```
+
+The test suite uses a Python script (`test_tools/verify_image.py`) with inline dependencies to read image metadata from both HEIC and JPG files, verifying dimensions match after conversion.
+
+**Requirements for testing:**
+- uv (automatically installed by `install.bat`)
+- HEIC test images in `test_images/` directory
+
+### Adding More Test Images
+
+Simply drop additional `.heic` files into the `test_images/` directory - the test suite will automatically process all of them.
+
 ## Uninstallation
 
 1. Right-click `uninstall.bat`

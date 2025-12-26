@@ -1,7 +1,15 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git rm:*)"
+      "Bash(git rm:*)",
+      "Bash(test.bat)",
+      "Bash(cmd /c \"test.bat\")",
+      "Bash(go build:*)",
+      "Bash(go mod tidy:*)",
+      "Bash(go mod download:*)",
+      "Bash(uv run:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \".\\test.bat\")",
+      "Bash(powershell -ExecutionPolicy Bypass -Command \".\\test.bat 2>&1\")"
     ]
   }
 }
