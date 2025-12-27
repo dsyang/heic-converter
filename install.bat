@@ -55,6 +55,7 @@ echo Adding context menu entry to Windows Explorer...
 
 REM Escape backslashes for registry
 set "SCRIPT_PATH=%INSTALL_DIR%\heic_to_jpg.py"
+set "ESCAPED_PATH=%SCRIPT_PATH:\=\\%"
 
 REM Create temporary registry file
 set "REG_FILE=%TEMP%\heic_converter_install.reg"
@@ -62,20 +63,22 @@ set "REG_FILE=%TEMP%\heic_converter_install.reg"
 (
 echo Windows Registry Editor Version 5.00
 echo.
-echo [HKEY_CLASSES_ROOT\.heic]
-echo @="heicfile"
-echo.
-echo [HKEY_CLASSES_ROOT\.heic\shell]
-echo.
-echo [HKEY_CLASSES_ROOT\.heic\shell\ConvertToJPG]
+echo ; Use SystemFileAssociations for Windows 11 compatibility
+echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.heic\shell\ConvertToJPG]
 echo @="Convert to JPG"
 echo "Icon"="imageres.dll,-70"
 echo.
-echo [HKEY_CLASSES_ROOT\.heic\shell\ConvertToJPG\command]
+echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.heic\shell\ConvertToJPG\command]
+echo @="cmd /c \"uv run pythonw \"%ESCAPED_PATH%\" \"%%%%1\"\""
+echo.
+echo ; Also add for uppercase .HEIC
+echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.HEIC\shell\ConvertToJPG]
+echo @="Convert to JPG"
+echo "Icon"="imageres.dll,-70"
+echo.
+echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.HEIC\shell\ConvertToJPG\command]
+echo @="cmd /c \"uv run pythonw \"%ESCAPED_PATH%\" \"%%%%1\"\""
 ) > "%REG_FILE%"
-
-REM Add the command with properly escaped path using uv run
-echo @="cmd /c \"uv run pythonw \"%SCRIPT_PATH%\" \"%%1\"\"" >> "%REG_FILE%"
 
 REM Import the registry file
 regedit /s "%REG_FILE%"

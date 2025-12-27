@@ -9,7 +9,17 @@
       "Bash(go mod download:*)",
       "Bash(uv run:*)",
       "Bash(powershell -ExecutionPolicy Bypass -Command \".\\test.bat\")",
-      "Bash(powershell -ExecutionPolicy Bypass -Command \".\\test.bat 2>&1\")"
+      "Bash(powershell -ExecutionPolicy Bypass -Command \".\\test.bat 2>&1\")",
+      "Bash(chmod:*)",
+      "Bash(bash test.sh:*)",
+      "Bash(git mv:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(reg query \"HKCR\\.heic\\shell\\ConvertToJPG\\command\" /ve)",
+      "Bash(reg query \"HKEY_CLASSES_ROOT\\.heic\\shell\\ConvertToJPG\\command\")",
+      "Bash(cmd.exe /c 'reg query \"\"HKEY_CLASSES_ROOT\\.heic\\shell\\ConvertToJPG\\command\"\" /ve 2>&1')",
+      "Bash(powershell -ExecutionPolicy Bypass -File check_registry.ps1)",
+      "WebSearch",
+      "WebFetch(domain:gist.github.com)"
     ]
   }
 }

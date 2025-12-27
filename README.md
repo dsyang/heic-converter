@@ -120,21 +120,73 @@ Typical memory usage: 50-200 MB depending on image size (significantly better th
 - Make sure to right-click `install.bat` and select "Run as administrator"
 - Disable antivirus temporarily if it's blocking registry changes
 
-## Testing
+## Development
 
-The project includes a comprehensive test suite in `test.bat` that:
+### Setting Up Development Environment
+
+1. **Install uv** (if not already installed):
+   ```powershell
+   powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+2. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd heic-converter
+   ```
+
+3. **Add test images**:
+   - Place sample `.heic` files in the `test_images/` directory
+   - At least one test image is recommended for development
+
+### Project Structure
+
+```
+heic-converter/
+├── heic_to_jpg.py          # Main conversion script with inline dependencies
+├── install.bat             # Windows installer (adds context menu)
+├── uninstall.bat           # Windows uninstaller
+├── test_images/            # Directory for test HEIC files
+└── test_tools/
+    ├── test.sh             # Bash test suite (for WSL/Git Bash)
+    └── verify_image.py     # Image metadata verification utility
+```
+
+### Running the Converter During Development
+
+```bash
+# Basic conversion
+uv run heic_to_jpg.py test_images/sample.heic
+
+# With custom quality
+uv run heic_to_jpg.py test_images/sample.heic --quality 95
+
+# With delete-original flag
+uv run heic_to_jpg.py test_images/sample.heic --delete-original
+```
+
+### Testing
+
+The project includes a comprehensive test suite that:
 - Tests all HEIC files in the `test_images/` directory
 - Verifies conversion succeeds for each file
 - Compares dimensions between source HEIC and output JPG
 - Reports detailed pass/fail results
 
-### Running Tests
+#### Running Tests
 
-```batch
+**Using Bash** (recommended for WSL/Git Bash):
+```bash
 # Run tests (cleans up JPG outputs)
-test.bat
+bash test_tools/test.sh
 
 # Run tests and keep the JPG outputs
+bash test_tools/test.sh --keep
+```
+
+**Using Windows Batch** (deprecated but still works):
+```batch
+test.bat
 test.bat --keep
 ```
 
@@ -144,9 +196,24 @@ The test suite uses a Python script (`test_tools/verify_image.py`) with inline d
 - uv (automatically installed by `install.bat`)
 - HEIC test images in `test_images/` directory
 
-### Adding More Test Images
+#### Adding More Test Images
 
 Simply drop additional `.heic` files into the `test_images/` directory - the test suite will automatically process all of them.
+
+### Making Changes
+
+1. **Modify the conversion script** (`heic_to_jpg.py`):
+   - Dependencies are declared inline using `uv` script syntax
+   - Test changes with `uv run heic_to_jpg.py`
+
+2. **Test your changes**:
+   ```bash
+   bash test_tools/test.sh
+   ```
+
+3. **Update the registry** (if testing context menu integration):
+   - Run `install.bat` as administrator to update the context menu
+   - No need to uninstall first - installer will overwrite existing entries
 
 ## Uninstallation
 

@@ -26,6 +26,11 @@ set "REG_FILE=%TEMP%\heic_converter_uninstall.reg"
 (
 echo Windows Registry Editor Version 5.00
 echo.
+echo ; Remove SystemFileAssociations entries
+echo [-HKEY_CLASSES_ROOT\SystemFileAssociations\.heic\shell\ConvertToJPG]
+echo [-HKEY_CLASSES_ROOT\SystemFileAssociations\.HEIC\shell\ConvertToJPG]
+echo.
+echo ; Remove old-style entries if present
 echo [-HKEY_CLASSES_ROOT\.heic\shell\ConvertToJPG]
 ) > "%REG_FILE%"
 
