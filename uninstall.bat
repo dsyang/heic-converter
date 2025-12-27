@@ -54,8 +54,4 @@ echo.
 echo The "Convert to JPG" option has been removed from the
 echo Windows Explorer context menu for .heic files.
 echo.
-echo Note: Python packages have NOT been uninstalled.
-echo If you want to remove them, run:
-echo   python -m pip uninstall pillow pillow-heif
-echo.
 pause

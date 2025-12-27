@@ -69,7 +69,7 @@ echo @="Convert to JPG"
 echo "Icon"="imageres.dll,-70"
 echo.
 echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.heic\shell\ConvertToJPG\command]
-echo @="cmd /c \"uv run pythonw \"%ESCAPED_PATH%\" \"%%%%1\"\""
+echo @="cmd /c \"uv run \"%ESCAPED_PATH%\" \"%%1\"\""
 echo.
 echo ; Also add for uppercase .HEIC
 echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.HEIC\shell\ConvertToJPG]
@@ -77,7 +77,7 @@ echo @="Convert to JPG"
 echo "Icon"="imageres.dll,-70"
 echo.
 echo [HKEY_CLASSES_ROOT\SystemFileAssociations\.HEIC\shell\ConvertToJPG\command]
-echo @="cmd /c \"uv run pythonw \"%ESCAPED_PATH%\" \"%%%%1\"\""
+echo @="cmd /c \"uv run \"%ESCAPED_PATH%\" \"%%1\"\""
 ) > "%REG_FILE%"
 
 REM Import the registry file
